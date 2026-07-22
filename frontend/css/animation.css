@@ -1,0 +1,120 @@
+/* =========================
+   CSS Animations
+========================= */
+
+/* Hero Content Fade Up */
+.hero-content{
+    animation:fadeUp 1.2s ease;
+}
+
+/* Logo Animation */
+.logo{
+    animation:slideLeft 1s ease;
+}
+
+/* Navbar Menu */
+.nav-links li{
+    animation:slideRight 1s ease;
+}
+
+/* Product Cards */
+.card{
+    animation:zoomIn .8s ease;
+}
+
+/* Floating Button */
+.btn{
+    animation:float 3s ease-in-out infinite;
+}
+
+/* Product Image Hover */
+.card img{
+    transition:0.5s;
+}
+
+.card:hover img{
+    transform:scale(1.08);
+}
+
+/* Button Hover */
+button{
+    transition:.3s;
+}
+
+button:hover{
+    transform:scale(1.05);
+}
+
+/* Keyframes */
+
+@keyframes fadeUp{
+
+    from{
+        opacity:0;
+        transform:translateY(60px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+
+}
+
+@keyframes slideLeft{
+
+    from{
+        opacity:0;
+        transform:translateX(-80px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateX(0);
+    }
+
+}
+
+@keyframes slideRight{
+
+    from{
+        opacity:0;
+        transform:translateX(80px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateX(0);
+    }
+
+}
+
+@keyframes zoomIn{
+
+    from{
+        opacity:0;
+        transform:scale(.7);
+    }
+
+    to{
+        opacity:1;
+        transform:scale(1);
+    }
+
+}
+
+@keyframes float{
+
+    0%{
+        transform:translateY(0);
+    }
+
+    50%{
+        transform:translateY(-8px);
+    }
+
+    100%{
+        transform:translateY(0);
+    }
+
+}
