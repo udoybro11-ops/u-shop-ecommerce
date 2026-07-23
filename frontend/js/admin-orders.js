@@ -117,7 +117,7 @@ async function loadAdminOrders() {
         `;
 
         const response = await fetch(
-            "http://localhost:5000/api/orders",
+            "https://u-shop-backend.onrender.com/api/orders",
             {
                 method: "GET",
 
@@ -407,7 +407,7 @@ async function updateOrderStatus(orderId) {
 
     try {
         const response = await fetch(
-            `http://localhost:5000/api/orders/${orderId}`,
+            `https://u-shop-backend.onrender.com/api/orders/${orderId}`,
             {
                 method: "PUT",
 
@@ -463,7 +463,7 @@ async function deleteOrder(orderId) {
 
     try {
         const response = await fetch(
-            `http://localhost:5000/api/orders/${orderId}`,
+            `https://u-shop-backend.onrender.com/api/orders/${orderId}`,
             {
                 method: "DELETE",
 

@@ -1,5 +1,5 @@
 const API_URL =
-    "http://localhost:5000/api/dashboard/stats";
+    "https://u-shop-backend.onrender.com/api/dashboard/stats";
 
 const user =
     JSON.parse(localStorage.getItem("user"));

@@ -1,4 +1,4 @@
-const API_URL = "http://localhost:5000/api/users/register";
+const API_URL = "https://u-shop-backend.onrender.com/api/users/register";
 
 const registerForm = document.getElementById("registerForm");
 const registerButton = document.getElementById("registerButton");

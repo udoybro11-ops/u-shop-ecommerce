@@ -71,7 +71,7 @@ async function loadMyOrders() {
         `;
 
         const response = await fetch(
-            "http://localhost:5000/api/orders/myorders",
+            "https://u-shop-backend.onrender.com/api/orders/myorders",
             {
                 method: "GET",
 

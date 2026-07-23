@@ -1,85 +1,175 @@
-const API_URL = "http://localhost:5000/api/users/login";
+const API_URL =
+    "https://u-shop-backend.onrender.com/api/users/login";
 
-const loginForm = document.getElementById("loginForm");
-const loginButton = document.getElementById("loginButton");
-const loginMessage = document.getElementById("loginMessage");
-const cartCountElement = document.getElementById("cart-count");
+const loginForm =
+    document.getElementById("loginForm");
 
-// Update cart count
+const loginButton =
+    document.getElementById("loginButton");
+
+const loginMessage =
+    document.getElementById("loginMessage");
+
+const cartCountElement =
+    document.getElementById("cart-count");
+
+// ==========================
+// Update Cart Count
+// ==========================
+
 function updateCartCount() {
-    const cart = JSON.parse(localStorage.getItem("cart")) || [];
+    const cart =
+        JSON.parse(localStorage.getItem("cart")) || [];
 
-    const totalQuantity = cart.reduce((total, item) => {
-        return total + (item.quantity || 1);
-    }, 0);
+    const totalQuantity = cart.reduce(
+        (total, item) =>
+            total + (Number(item.quantity) || 1),
+        0
+    );
 
     if (cartCountElement) {
-        cartCountElement.textContent = totalQuantity;
+        cartCountElement.textContent =
+            totalQuantity;
     }
 }
 
-// Show message
+// ==========================
+// Show Message
+// ==========================
+
 function showMessage(message, isError = false) {
     if (!loginMessage) {
         return;
     }
 
     loginMessage.textContent = message;
-    loginMessage.style.color = isError ? "red" : "green";
+    loginMessage.style.color =
+        isError ? "red" : "green";
 }
 
-// Login user
-loginForm.addEventListener("submit", async function (event) {
-    event.preventDefault();
+// ==========================
+// Login User
+// ==========================
 
-    const email = document.getElementById("email").value.trim();
-    const password = document.getElementById("password").value;
+if (loginForm) {
+    loginForm.addEventListener(
+        "submit",
+        async function (event) {
+            event.preventDefault();
 
-    if (!email || !password) {
-        showMessage("Please enter email and password.", true);
-        return;
-    }
+            const email =
+                document
+                    .getElementById("email")
+                    .value
+                    .trim();
 
-    loginButton.disabled = true;
-    loginButton.textContent = "Logging in...";
-    showMessage("");
+            const password =
+                document
+                    .getElementById("password")
+                    .value;
 
-    try {
-        const response = await fetch(API_URL, {
-            method: "POST",
+            if (!email || !password) {
+                showMessage(
+                    "Please enter email and password.",
+                    true
+                );
+                return;
+            }
 
-            headers: {
-                "Content-Type": "application/json"
-            },
+            loginButton.disabled = true;
+            loginButton.textContent =
+                "Logging in...";
 
-            body: JSON.stringify({
-                email,
-                password
-            })
-        });
+            showMessage("");
 
-        const data = await response.json();
+            try {
+                const response = await fetch(
+                    API_URL,
+                    {
+                        method: "POST",
 
-        if (!response.ok) {
-            throw new Error(data.message || "Login failed");
+                        headers: {
+                            "Content-Type":
+                                "application/json"
+                        },
+
+                        body: JSON.stringify({
+                            email,
+                            password
+                        })
+                    }
+                );
+
+                const data =
+                    await response.json();
+
+                if (!response.ok) {
+                    throw new Error(
+                        data.message ||
+                        "Login failed"
+                    );
+                }
+
+                const token =
+                    data.token ||
+                    data.user?.token;
+
+                const user =
+                    data.user || {
+                        _id: data._id,
+                        name: data.name,
+                        email: data.email,
+                        role: data.role
+                    };
+
+                if (!token) {
+                    throw new Error(
+                        "Token not received from server"
+                    );
+                }
+
+                localStorage.setItem(
+                    "token",
+                    token
+                );
+
+                localStorage.setItem(
+                    "user",
+                    JSON.stringify(user)
+                );
+
+                showMessage(
+                    "Login successful!"
+                );
+
+                setTimeout(() => {
+                    if (user.role === "admin") {
+                        window.location.href =
+                            "admin-dashboard.html";
+                    } else {
+                        window.location.href =
+                            "index.html";
+                    }
+                }, 700);
+
+            } catch (error) {
+                console.error(
+                    "Login error:",
+                    error
+                );
+
+                showMessage(
+                    error.message,
+                    true
+                );
+
+            } finally {
+                loginButton.disabled = false;
+                loginButton.textContent =
+                    "Login";
+            }
         }
-
-        localStorage.setItem("token", data.token);
-        localStorage.setItem("user", JSON.stringify(data.user));
-
-        showMessage("Login successful!");
-
-        setTimeout(() => {
-            window.location.href = "index.html";
-        }, 700);
-
-    } catch (error) {
-        showMessage(error.message, true);
-
-    } finally {
-        loginButton.disabled = false;
-        loginButton.textContent = "Login";
-    }
-});
+    );
+}
 
 updateCartCount();

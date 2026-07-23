@@ -4,7 +4,7 @@ const messageBox = document.getElementById("form-message");
 const imageInput = document.getElementById("image");
 const imagePreview = document.getElementById("image-preview");
 
-const API_URL = "http://localhost:5000/api/products";
+const API_URL = "https://u-shop-backend.onrender.com/api/products";
 
 const user = JSON.parse(localStorage.getItem("user"));
 const token = localStorage.getItem("token") || user?.token;

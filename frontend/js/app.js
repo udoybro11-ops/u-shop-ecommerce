@@ -1,3 +1,5 @@
+const API_URL = "https://u-shop-backend.onrender.com";
+
 // ==========================
 // Cart Counter
 // ==========================
@@ -52,7 +54,8 @@ function showNotification(message) {
 // Hero Button
 // ==========================
 
-const shopBtn = document.querySelector(".hero .btn");
+const shopBtn =
+    document.querySelector(".hero .btn");
 
 if (shopBtn) {
     shopBtn.addEventListener("click", () => {
@@ -64,7 +67,8 @@ if (shopBtn) {
 // Product Search
 // ==========================
 
-const search = document.getElementById("search");
+const search =
+    document.getElementById("search");
 
 if (search) {
     search.addEventListener("keyup", () => {
@@ -100,7 +104,7 @@ if (search) {
 async function addToCart(id) {
     try {
         const response = await fetch(
-            "http://localhost:5000/api/products"
+            `${API_URL}/api/products`
         );
 
         if (!response.ok) {
@@ -109,14 +113,17 @@ async function addToCart(id) {
             );
         }
 
-        const products = await response.json();
+        const products =
+            await response.json();
 
         const product = products.find(
             (item) => item._id === id
         );
 
         if (!product) {
-            showNotification("Product not found");
+            showNotification(
+                "Product not found"
+            );
             return;
         }
 
@@ -127,12 +134,15 @@ async function addToCart(id) {
 
         const existingProduct =
             savedCart.find(
-                (item) => item._id === product._id
+                (item) =>
+                    item._id === product._id
             );
 
         if (existingProduct) {
             existingProduct.quantity =
-                (Number(existingProduct.quantity) || 1) + 1;
+                (Number(
+                    existingProduct.quantity
+                ) || 1) + 1;
         } else {
             savedCart.push({
                 ...product,
@@ -148,11 +158,14 @@ async function addToCart(id) {
         updateCartCount();
 
         showNotification(
-            product.name + " Added To Cart"
+            `${product.name} Added To Cart`
         );
 
     } catch (error) {
-        console.error("Add to cart error:", error);
+        console.error(
+            "Add to cart error:",
+            error
+        );
 
         showNotification(
             "Failed to add product"
@@ -175,8 +188,11 @@ async function loadProducts() {
     }
 
     try {
+        container.innerHTML =
+            "<p>Loading products...</p>";
+
         const response = await fetch(
-            "http://localhost:5000/api/products"
+            `${API_URL}/api/products`
         );
 
         if (!response.ok) {
@@ -185,9 +201,16 @@ async function loadProducts() {
             );
         }
 
-        const products = await response.json();
+        const products =
+            await response.json();
 
         container.innerHTML = "";
+
+        if (!products.length) {
+            container.innerHTML =
+                "<p>No products found.</p>";
+            return;
+        }
 
         products.forEach((product) => {
             container.innerHTML += `
@@ -199,7 +222,7 @@ async function loadProducts() {
 
                     <h3>${product.name}</h3>
 
-                    <p>$${product.price}</p>
+                    <p>৳${product.price}</p>
 
                     <button
                         type="button"
